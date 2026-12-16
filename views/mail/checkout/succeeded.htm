@@ -14,5 +14,5 @@ description = "Sent when a checkout has succeeded"
 {{ 'offline.mall::mail.checkout.succeeded.check_order_status' | trans() }}
 
 {% partial 'button' url=account_url type='primary' body %}
-    {{ 'offline.mall::mail.common.view_order_status_online' | trans() }}
+    {{ 'offline.mall::mail.common.view_order_status_online' | trans() | raw  }}
 {% endpartial %}

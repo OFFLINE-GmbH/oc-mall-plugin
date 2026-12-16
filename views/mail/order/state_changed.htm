@@ -9,5 +9,5 @@ description = "Sent when the status of an order changes"
 {% partial 'mall.order.tracking' order=order %}
 
 {% partial 'button' url=account_url type='primary' body %}
-    {{ 'offline.mall::mail.common.view_order_status_online' | trans() }}
+    {{ 'offline.mall::mail.common.view_order_status_online' | trans() | raw  }}
 {% endpartial %}
