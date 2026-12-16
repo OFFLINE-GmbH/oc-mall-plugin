@@ -1,12 +1,12 @@
-subject = "{{ 'offline.mall::mail.payment.refunded.subject' | trans() }}"
+subject = "{{ 'offline.mall::mail.payment.refunded.subject' | trans() | raw }}"
 description = "Sent when a payment for an order was refunded"
 ==
 
 {{ 'offline.mall::mail.common.hello' | trans({firstname: order.customer.firstname, lastname: order.customer.lastname}) }}
 
-{{ 'offline.mall::mail.payment.refunded.message' | trans({number: order.order_number}) }}
+{{ 'offline.mall::mail.payment.refunded.message' | trans({number: order.order_number}) | raw }}
 
-{{ 'offline.mall::mail.payment.refunded.duration' | trans() }}
+{{ 'offline.mall::mail.payment.refunded.duration' | trans() | raw }}
 
 {% partial 'button' url=account_url type='primary' body %}
     {{ 'offline.mall::mail.common.view_order_status_online' | trans() | raw  }}

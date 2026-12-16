@@ -5,15 +5,15 @@ description = "Sent after a customer signs up"
 {{ 'offline.mall::mail.common.hello' | trans({firstname: user.customer.firstname, lastname: user.customer.lastname}) }}
 
 {% if confirm %}
-    {{ 'offline.mall::mail.customer.created.confirm_mail' | trans() }}
+    {{ 'offline.mall::mail.customer.created.confirm_mail' | trans() | raw }}
 {% else %}
     {{ 'offline.mall::mail.customer.created.message' | trans({email: user.email}) }}
 {% endif %}
 
-{{ 'offline.mall::mail.customer.created.possibilities' | trans() }}
+{{ 'offline.mall::mail.customer.created.possibilities' | trans() | raw }}
 
 {% partial 'button' url=(confirm ? confirm_url : app_url) type='primary' body %}
     {{ confirm
-       ? 'offline.mall::mail.customer.created.button.confirm' | trans()
-       : 'offline.mall::mail.customer.created.button.visit_store' | trans() }}
+       ? 'offline.mall::mail.customer.created.button.confirm' | trans() | raw
+       : 'offline.mall::mail.customer.created.button.visit_store' | trans() | raw }}
 {% endpartial %}

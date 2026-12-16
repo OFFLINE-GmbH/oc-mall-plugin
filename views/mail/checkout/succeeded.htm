@@ -1,9 +1,9 @@
-subject = "{{ 'offline.mall::mail.checkout.succeeded.subject' | trans({number: order.order_number}) }}"
+subject = "{{ 'offline.mall::mail.checkout.succeeded.subject' | trans({number: order.order_number}) | raw }}"
 description = "Sent when a checkout has succeeded"
 ==
 {{ 'offline.mall::mail.common.hello' | trans({firstname: order.customer.firstname, lastname: order.customer.lastname}) }}
 
-{{ 'offline.mall::mail.checkout.succeeded.thanks_for_order' | trans() }}:
+{{ 'offline.mall::mail.checkout.succeeded.thanks_for_order' | trans() | raw }}:
 
 {% partial 'mall.order.table' order=order %}
 
@@ -11,7 +11,7 @@ description = "Sent when a checkout has succeeded"
     {% partial 'mall.order.payment_state' order=order %}
 {% endpartial %}
 
-{{ 'offline.mall::mail.checkout.succeeded.check_order_status' | trans() }}
+{{ 'offline.mall::mail.checkout.succeeded.check_order_status' | trans() | raw }}
 
 {% partial 'button' url=account_url type='primary' body %}
     {{ 'offline.mall::mail.common.view_order_status_online' | trans() | raw  }}

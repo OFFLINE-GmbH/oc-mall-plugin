@@ -1,10 +1,10 @@
-subject = "{{ 'offline.mall::mail.order.shipped.subject' | trans() }}"
+subject = "{{ 'offline.mall::mail.order.shipped.subject' | trans() | raw }}"
 description = "Sent when tracking information was added"
 ==
 
 {{ 'offline.mall::mail.common.hello' | trans({firstname: order.customer.firstname, lastname: order.customer.lastname}) }}
 
-{{ 'offline.mall::mail.order.shipped.message' | trans({number: order.order_number}) }}
+{{ 'offline.mall::mail.order.shipped.message' | trans({number: order.order_number}) | raw }}
 
 {% partial 'mall.order.tracking' order=order %}
 

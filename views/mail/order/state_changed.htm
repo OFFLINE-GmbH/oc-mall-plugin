@@ -1,4 +1,4 @@
-subject = "{{ 'offline.mall::mail.order.state_changed.subject' | trans() }}"
+subject = "{{ 'offline.mall::mail.order.state_changed.subject' | trans() | raw }}"
 description = "Sent when the status of an order changes"
 ==
 
