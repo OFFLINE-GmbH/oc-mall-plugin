@@ -89,6 +89,10 @@ trait CustomFields
             throw new ValidationException($v);
         }
 
+        // Keep the order of the fields on the product, the cart and the order are displayed in this order.
+        $positions   = $fields->pluck('id')->flip();
+        $fieldValues = $fieldValues->sortBy(fn (array $data) => $positions->get($data['field']->id, PHP_INT_MAX));
+
         return $this->mapToCustomFieldValues($fieldValues);
     }
 

@@ -15,6 +15,7 @@ use OFFLINE\Mall\Models\CustomFieldValue;
 use OFFLINE\Mall\Models\Discount;
 use OFFLINE\Mall\Models\Price;
 use OFFLINE\Mall\Models\Product;
+use OFFLINE\Mall\Models\ServiceOption;
 use OFFLINE\Mall\Models\ShippingMethod;
 use OFFLINE\Mall\Models\Variant;
 use OFFLINE\Mall\Tests\PluginTestCase;
@@ -577,5 +578,73 @@ class CartTest extends PluginTestCase
         ]));
 
         return $availableMethod;
+    }
+
+    /**
+     * Custom field values are stored in the order of the fields on the product.
+     * @return void
+     */
+    public function test_it_keeps_the_product_order_of_custom_field_values()
+    {
+        $product = Product::first();
+        $product->custom_fields()->detach();
+
+        $fields = collect(['A', 'B', 'C'])->map(function ($name) use ($product) {
+            $field       = new CustomField();
+            $field->name = $name;
+            $field->type = 'text';
+            $field->save();
+            $product->custom_fields()->attach($field->id);
+
+            return $field;
+        });
+
+        $order = [$fields[2]->id, $fields[0]->id, $fields[1]->id];
+        $product->setSortableRelationOrder('custom_fields', $order, true);
+        $product = $product->fresh();
+
+        $component = new class() {
+            use \OFFLINE\Mall\Classes\Traits\CustomFields;
+            use \OFFLINE\Mall\Classes\Traits\HashIds;
+
+            public function values(array $input, Product $product)
+            {
+                return $this->validateCustomFields($input, $product);
+            }
+        };
+
+        $values = $component->values($fields->mapWithKeys(fn ($f) => [$f->hashId => $f->name])->all(), $product);
+
+        $cart = new Cart();
+        $cart->save();
+        $cart->addProduct($product, 1, null, $values);
+
+        $this->assertEquals(
+            $order,
+            $cart->fresh()->products->first()->custom_field_values->pluck('custom_field_id')->all()
+        );
+    }
+
+    /**
+     * Service options are returned in the order in which they were selected.
+     * @return void
+     */
+    public function test_it_keeps_the_order_of_service_options()
+    {
+        $options = collect(['A', 'B', 'C'])->map(function ($name) {
+            $option       = new ServiceOption();
+            $option->name = $name;
+            $option->save();
+
+            return $option->id;
+        });
+
+        $order = [$options[2], $options[0], $options[1]];
+
+        $cart = new Cart();
+        $cart->save();
+        $cart->addProduct(Product::first(), 1, null, null, $order);
+
+        $this->assertEquals($order, $cart->fresh()->products->first()->service_options->pluck('id')->all());
     }
 }

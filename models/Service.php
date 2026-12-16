@@ -66,6 +66,25 @@ class Service extends Model
         'code' => 'name',
     ];
 
+    public function __construct(array $attributes = [])
+    {
+        parent::__construct($attributes);
+
+        // Products attached from the service side go to the end of the product's own service order.
+        $this->bindEvent('model.relation.attach', function ($relationName, $productIds) {
+            if ($relationName !== 'products') {
+                return;
+            }
+
+            foreach ((array) $productIds as $productId) {
+                $query = DB::table('offline_mall_product_service')->where('product_id', $productId);
+                $max   = (clone $query)->max('sort_order');
+
+                $query->where('service_id', $this->id)->update(['sort_order' => $max + 1]);
+            }
+        });
+    }
+
     public function afterDelete()
     {
         $this->options->each->delete();

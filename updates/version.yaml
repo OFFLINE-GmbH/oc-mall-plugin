@@ -813,3 +813,6 @@ v3.8.48:
     - "Fixed backend performance issues"
 v3.8.49:
     - "Fixed undefined variable error"
+v3.8.50:
+    - "Custom fields and services can be reordered per product"
+    - 038_50-add_sort_order_to_product_relations.php
