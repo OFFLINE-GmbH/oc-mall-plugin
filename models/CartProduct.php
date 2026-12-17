@@ -53,7 +53,7 @@ class CartProduct extends Model
     ];
 
     public $hasMany = [
-        'custom_field_values' => [CustomFieldValue::class, 'key' => 'cart_product_id', 'otherKey' => 'id'],
+        'custom_field_values' => [CustomFieldValue::class, 'key' => 'cart_product_id', 'otherKey' => 'id', 'order' => 'id'],
     ];
 
     public $belongsToMany = [
@@ -62,6 +62,7 @@ class CartProduct extends Model
             'table'    => 'offline_mall_cart_product_service_option',
             'key'      => 'cart_product_id',
             'otherKey' => 'service_option_id',
+            'order'    => 'offline_mall_cart_product_service_option.id',
         ],
     ];
 

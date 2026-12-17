@@ -12,6 +12,7 @@ use October\Rain\Database\Models\DeferredBinding;
 use October\Rain\Database\Traits\Nullable;
 use October\Rain\Database\Traits\Sluggable;
 use October\Rain\Database\Traits\SoftDelete;
+use October\Rain\Database\Traits\SortableRelation;
 use October\Rain\Database\Traits\Validation;
 use October\Rain\Support\Collection;
 use OFFLINE\Mall\Classes\Index\Index;
@@ -41,6 +42,7 @@ class Product extends Model
     use PropertyValues;
     use Sluggable;
     use SoftDelete;
+    use SortableRelation;
     use StockAndQuantity;
     use UserSpecificPrice;
     use Validation;
@@ -278,9 +280,11 @@ class Product extends Model
         ],
         'custom_fields'   => [
             CustomField::class,
-            'table'    => 'offline_mall_product_custom_field',
-            'key'      => 'product_id',
-            'otherKey' => 'custom_field_id',
+            'table'         => 'offline_mall_product_custom_field',
+            'key'           => 'product_id',
+            'otherKey'      => 'custom_field_id',
+            'pivot'         => ['sort_order'],
+            'pivotSortable' => 'sort_order',
         ],
         'accessories'     => [
             Product::class,
@@ -314,10 +318,11 @@ class Product extends Model
         ],
         'services'        => [
             Service::class,
-            'table'    => 'offline_mall_product_service',
-            'key'      => 'product_id',
-            'otherKey' => 'service_id',
-            'pivot'    => ['required'],
+            'table'         => 'offline_mall_product_service',
+            'key'           => 'product_id',
+            'otherKey'      => 'service_id',
+            'pivot'         => ['required', 'sort_order'],
+            'pivotSortable' => 'sort_order',
         ],
     ];
 
