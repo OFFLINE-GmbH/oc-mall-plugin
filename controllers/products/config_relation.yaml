@@ -12,6 +12,11 @@ custom_fields:
         recordsPerPage: 10
         showSearch: true
     deferredBinding: true
+    structure:
+        showTree: false
+        showReorder: true
+        showSorting: false
+        dragRow: true
 
 files:
     label: 'offline.mall::lang.product.product_file_version'
@@ -38,6 +43,11 @@ services:
     pivot:
         form: $/offline/mall/models/service/fields_pivot.yaml
     deferredBinding: true
+    structure:
+        showTree: false
+        showReorder: true
+        showSorting: false
+        dragRow: true
 
 variants:
     label: 'offline.mall::lang.common.variant'

@@ -1,11 +1,11 @@
-subject = "{{ 'offline.mall::mail.admin.payment_paid.subject' | trans({number: order.order_number}) }}"
+subject = "{{ 'offline.mall::mail.admin.payment_paid.subject' | trans({number: order.order_number}) | raw }}"
 description = "Sent to the shop admin when a payment was succeeded"
 ==
-{{ 'offline.mall::mail.admin.payment_paid.message' | trans() }}
+{{ 'offline.mall::mail.admin.payment_paid.message' | trans() | raw }}
 
 {% partial 'mall.order.addresses' order=order %}
 
-## {{ 'offline.mall::mail.common.order_details' | trans() }}
+## {{ 'offline.mall::mail.common.order_details' | trans() | raw }}
 
 {% partial 'mall.order.table' order=order %}
 
@@ -14,5 +14,5 @@ description = "Sent to the shop admin when a payment was succeeded"
 {% endpartial %}
 
 {% partial 'button' url=order_url type='primary' body %}
-    {{ 'offline.mall::mail.common.view_order_in_backend' | trans() }}
+    {{ 'offline.mall::mail.common.view_order_in_backend' | trans() | raw }}
 {% endpartial %}
